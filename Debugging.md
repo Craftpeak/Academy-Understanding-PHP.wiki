@@ -2,6 +2,37 @@
 
 ## PHP Settings and Configuration
 
+### php.ini
+
+```
+; any text on a line after an unquoted semicolon (;) is ignored
+[php] ; section markers (text within square brackets) are also ignored
+; Boolean values can be set to either:
+;    true, on, yes
+; or false, off, no, none
+
+register_globals = off
+track_errors = yes
+
+; you can enclose strings in double-quotes
+include_path = ".:/usr/local/lib/php"
+
+; backslashes are treated the same as any other character
+include_path = ".;c:\php\lib"
+
+; available memory to a single executing script
+memory_limit = 128M
+
+; report all types of error messages
+error_reporting = E_ALL
+
+; show error messages
+display_errors = true
+
+; default timezone
+date.timezone = America/New_York
+```
+
 ### phpinfo()
 
 Function that outputs the current PHP environment settings as HTML.
@@ -12,11 +43,11 @@ Function that outputs the current PHP environment settings as HTML.
 
 ![phpinfo example](http://public.daggerhart.com/images/phpinfo-example.png)
 
-... and a whole lot more.
+... etc
 
 ### ini_get() - Retrieve a PHP setting value
 
-Consider that the following code display the value of the PHP setting named "memory_limit":
+Consider that the following code displays the value of the PHP setting named "memory_limit":
 
 ```php
 echo ini_get( 'memory_limit' );
@@ -41,16 +72,27 @@ White screens can be debugged but changing the visibility of errors.
 
 ### error_reporting()
 
+A simple wrapper function for changing the error_reporting setting.
+
 ```php
 error_reporting( E_ALL );
 ```
 
-* E_ALL
-* E_NOTICE
-* E_WARNING
-* E_DEPRECATED
+* E_ALL - Every possible kind of error
+* E_ERROR - Fatal runtime error
+* E_NOTICE - May indicate an error
+* E_WARNING - Non-fatal error
+* E_DEPRECATED - Warning about code that may not work correctly in the future
+
+This is functionally similar to changing the ini setting like so:
+
+```php
+ini_set( 'error_reporting', E_ALL );
+```
 
 ### display_errors
+
+Display reported errors on the screen.
 
 ```php
 ini_set( 'display_errors', 'On' );
@@ -58,9 +100,13 @@ ini_set( 'display_errors', 'On' );
 
 ## Debugging functions
 
-### var_dump() & print_r()
+## Simple debugging functions
 
-
+* `var_dump()` - HTML output for any type of variable.
+* `print_r()` - Simple text output for the values of almost variable. 
+* `htmlentities()` - Escape HTML code to an HTML string.
+* `func_get_args()` - Get an array of all arguments passed into the current function.
+* `get_defined_vars()` - Get an array of all variables defined within the current scope.
 
 ### debug_backtrace()
 
@@ -94,31 +140,6 @@ array (size=2)
         array (size=0)
           empty
 ```
-
-## Common Problems
-
-### include path
-
-Recommendation: Avoid include path problems by using magic absolute paths.
-```php
-$path = __DIR__ . 'some-file.php';
-```
-
-### Headers already sent
-
-This error will normally tell you where the problem is:
-
-```
-Warning: Cannot modify header information - headers already sent by (output started at /var/www/html/auth.php:52) in /var/www/html/index.php on line 100
-```
-
-## Simple debugging functions
-
-* var_dump()
-* print_r()
-* htmlentities()
-* func_get_args()
-* get_defined_vars()
 
 ## Kitchen Sink Debugging
 
