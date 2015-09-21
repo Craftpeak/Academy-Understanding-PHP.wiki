@@ -10,6 +10,10 @@ Function that outputs the current PHP environment settings as HTML.
 <?php phpinfo(); ?>
 ```
 
+![phpinfo example](https://public.daggerhart.com/images/phpinfo-example.png)
+
+... and a whole lot more.
+
 ### ini_get() - Retrieve a PHP setting value
 
 Consider that the following code display the value of the PHP setting named "memory_limit":
@@ -105,7 +109,7 @@ $path = __DIR__ . 'some-file.php';
 This error will normally tell you where the problem is:
 
 ```
-Warning: Cannot modify header information - headers already sent by (output started at /www/usr2345/htdocs/auth.php:52) in /www/usr2345/htdocs/index.php on line 100
+Warning: Cannot modify header information - headers already sent by (output started at /var/www/html/auth.php:52) in /var/www/html/index.php on line 100
 ```
 
 ## Simple debugging functions
