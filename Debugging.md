@@ -10,7 +10,7 @@ Function that outputs the current PHP environment settings as HTML.
 <?php phpinfo(); ?>
 ```
 
-![phpinfo example](https://public.daggerhart.com/images/phpinfo-example.png)
+![phpinfo example](http://public.daggerhart.com/images/phpinfo-example.png)
 
 ... and a whole lot more.
 
