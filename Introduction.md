@@ -243,7 +243,7 @@ The four following functions perform the same tasks, but with slightly different
 
 The main difference in these functions is in how they are used by an application. Consider an application that gets content from a database, and displays it as a list on the page.
 
-1. We need to make sure we always have the functions we need to access the database connection. But, since defining the same function more than once will throw an error, we require it once: `require_once( 'my-database-functions.php' );`.
+1. We need to make sure we always have the functions necessary to access the database connection. But, since defining the same function more than once will throw an error, we require it once: `require_once( 'my-database-functions.php' );`.
 1. When we get the data back from the database, we want to loop through all the rows retrieved and include a template for each one. We might do that like so: `include( 'my-data-list-item-template.php' );`
 
 ```php
@@ -252,21 +252,12 @@ require_once( 'my-database-functions.php' );
 $rows_of_data = do_something_to_get_data_from_database();
 
 foreach ( $rows_of_data as $row ){
-  include( 'my-data-list-item-template.php' );
+  include( 'my-data-item-template.php' );
 }
 ```
 
 This example is a bit contrived, but should help illustrate why you may choose to use `require` vs `include`, and whether or not you should only do it `_once`.
 
-### Include Path
-
-Absolute vs Relative - [Magic](http://php.net/manual/en/language.constants.predefined.php): \__DIR__, \__FILE__
-
-Good practice:
-
-```php
-define( 'APP_PATH', __DIR__ );
-```
 
 ## [Functions](http://php.net/manual/en/language.functions.php)
 
