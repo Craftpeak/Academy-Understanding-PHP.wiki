@@ -4,34 +4,19 @@ Reading PHP code can be tricky some times, as people tend to write it in a lot o
 
 Writing PHP can also be a bit tricky, because soon you too will find yourself mixing it along with HTML. But that's okay. 
 
+**One-day you will read or write code that looks a lot like this:**
+
+```php
+<ul style="border-bottom: 1px solid red;">
+    <?php foreach ( $list_items as $index => $item ) { ?>
+    <li class="list-item" data-itemIndex="<?php print $index; ?>"><?php echo $item; ?></li>
+    <?php } ?>
+</ul>
+```
+
 The key to writing clean code is to pick (or make) a style and stick with it. If you Google "PHP style guide", you'll find plenty of options to get ideas from.
 
 **Best practice**: Use the appropriate style for the project. When writing WordPress themes, you follow the WordPress style guide, and the same applies to other frameworks or projects. 
-
-
-## Spaces and Blank Lines
-
-Like HTML and CSS, extra spaces and blank lines are ignored.
-
-```php
-$favorite_fruits=array('Joe'=>'apples','Jim'=>'watermelon','Jane'=>'mango');
-```
-is the same as
-
-```php
-$favorite_fruits = array ( 
-    'Joe' => 'apples',    
-    'Jim'=>'watermelon',     
-    'Jane'=>'mango'     
-);
-```
-
-## Variable and Function names
-
-There are a few different ways people name their variables and functions. Often a code style guide will tell you how a project recommends you name your variables and functions, but ultimately the decision is up to you.
-
-* **Underscore between words** - `$my_first_name`, `get_first_name()`
-* **Camel Case** - `$myFirstName`, `getFirstName()`
 
 ## Open and Close PHP tags
 
@@ -41,7 +26,7 @@ Since we're going to mix our PHP code in with other languages, we need a way to 
 
 Open and close PHP tags:
 
-* `<?php` - Open PHP. This is the most backwards-compatible version of the opening tags.
+* `<?php` - Open PHP. This is the most backwards-compatible version of the opening tag.
 * `<?` - Open, shorthand
 * `<?=` - Open and echo a variable or expression.
 * `?>` - Close
@@ -60,7 +45,7 @@ We can use PHP whenever we want, by opening and closing the tags as needed.
 
 My name is <?php echo $name; ?>.
 
-The above sentence will say, "My name is Jonathan."
+The previous sentence will say, "My name is Jonathan."
 ```
 
 ## Comments
@@ -130,102 +115,26 @@ if ( $player == 1 ) {
 
 This second comment is better because it describes the intent behind the code. Now I can better determine if this code is related to the problem I'm debugging.
 
-## Extra: Alternate Syntax For Control Structures
+## Spaces and Blank Lines
 
-Instead of braces `{ }`, control structures can also be written as a colon `:` and an `endstatementtype;`.
-
-This syntax is most commonly seen in template files (files with a mixture of php and html).
-
-### if / else if / else
-```php
-if ( $something ) :
-    // ...
-endif;
-```
+Like HTML and CSS, extra spaces and blank lines are ignored.
 
 ```php
-<?php if ( $something ) : ?>
-    <b>1</b>
-<?php else if ( $something_else ) : ?>
-    <b>2</b>
-<?php else : ?>
-    <b>3</b>
-<?php endif; ?>
+$favorite_fruits=array('Joe'=>'apples','Jim'=>'watermelon','Jane'=>'mango');
 ```
-
-### Also applies to foreach, while, for, and switch
-
-while
+is the same as
 
 ```php
-<?php while( something_is_happening() ) : ?>
-    output some text
-<?php endwhile; ?>
+$favorite_fruits = array ( 
+    'Joe' => 'apples',    
+    'Jim'=>'watermelon',     
+    'Jane'=>'mango'     
+);
 ```
 
-foreach
+## Variable and Function names
 
-```php
-foreach ( $list as $item ) :
-    echo $item;
-endforeach;
-```
+There are a few different ways people name their variables and functions. Often a code style guide will tell you how a project recommends you name your variables and functions, but ultimately the decision is up to you.
 
-switch
-
-```php
-switch( $something ) :
-    case true:
-        break;
-    
-    default:
-        break;
-endswitch;
-```
-
-## Extra: Structures Without Braces
-
-Simple control structures can also be written without braces. But only one line of code beneath the keyword will be considered part of the statement.
-
-Often, the following single line of code will be indented, to imply that it belongs to the control structure.
-
-This:
-
-```php
-if ( $something )
-    echo "This will only happen if \$something is truthy".
-```
-
-is equivalent to this:
-
-```php
-if ( $something ) {
-    echo "This will only happen if \$something is truthy".
-}
-```
-
-Only the immediate following line of code is within the control structure.
-
-```php
-if ( $something )
-echo "This will only happen if \$something is truthy";
-echo "This will happen every time";
-```
-
-More examples:
-
-foreach
-
-```php
-foreach ( $a as $k => $v ) 
-    echo $v;
-```
-
-while
-
-```php
-$i = 0;
-
-while ( $i < 10 ) 
-    echo $i++;
-```
+* **Underscore between words** - `$my_first_name`, `get_first_name()`
+* **Camel Case** - `$myFirstName`, `getFirstName()`
