@@ -1,6 +1,6 @@
 ## Welcome to the Craftpeak Academy's Understanding PHP!
 
-1. [Reading & Writing PHP](https://github.com/craftpeak/Academy-Understanding-PHP/wiki/Writing-PHP)
+1. [Reading & Writing PHP](Writing-PHP)
 1. [Introduction to PHP Variables](https://github.com/craftpeak/Academy-Understanding-PHP/wiki/Introduction-Variables)
 1. [Introduction to PHP Control Structures](https://github.com/craftpeak/Academy-Understanding-PHP/wiki/Introduction-Control-Structures)
 1. [Debugging & PHP Settings](https://github.com/craftpeak/Academy-Understanding-PHP/wiki/Debugging)
