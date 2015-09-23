@@ -1,6 +1,6 @@
-# Functions
+# [Functions](http://php.net/manual/en/language.functions.php)
 
-A function is a set of statements that can be executed as often as needed. This is useful when you have to repeat the same operations over and over again.  Executing a function is also known as "calling" a function and "running" a function. 
+Functions are containers for statements and expressions that can be executed as often as needed. This is useful when you have to repeat the same operations over and over again.  Executing a function is also known as "calling" a function and "running" a function. 
 
 **A function's code is not executed where it is written in the code, but rather where the function is called within the code.**
 
@@ -259,3 +259,28 @@ foreach ( $rows_of_data as $row ){
 
 This example is a bit contrived, but should help illustrate why you may choose to use `require` vs `include`, and whether or not you should only do it `_once`.
 
+
+#### Example: Pythagorean theorem as a PHP function
+
+```php
+/* Solve for c:
+ *
+ *   |\
+ * a | \  c = ?
+ *   |  \
+ *   -----
+ *     b
+ * 
+ * "a" squared plus "b" square equals "c" squared
+ */
+function get_hypotenuse( $a, $b ){
+  $c_squared = ( $a * $a ) + ( $b * $b );
+
+  return sqrt( $c_squared );
+}
+
+// where a is 3 and b is 4
+$length_of_c = get_hypotenuse( 3, 4 );
+echo $length_of_c;
+// 5
+```
