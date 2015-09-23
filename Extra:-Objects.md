@@ -1,4 +1,4 @@
-# Objects
+# Objects (under construction)
 
 This section is to give you an overview of most basic aspects of objects.
 
@@ -12,14 +12,18 @@ An object starts with a class. A class may contain it's own constants, variables
 **Simple Class definition:**
 
 ```php
-class Vehicle
+class Player
 {
     // property declaration
-    public $wheels = 4;
+    public $hitPoints = 100;
 
     // method declaration
-    public function getWheels() {
-        return $this->wheels;
+    public function getHitPoints() {
+        return $this->hitPoints;
+    }
+    
+    public function takeDamage( $damage ){
+        $this->hitPoints -= $damage;
     }
 }
 ```
@@ -28,17 +32,21 @@ class Vehicle
 
 To create an instance of a class, the **new** keyword must be used.
 
-Example #3 Creating an instance
+Example: Creating multiple instances of the Player class.
 
 ```php
-$car = new Vehicle();
-echo $car->getWheels();
-// prints 4
+$playerOne = new Player();
+$playerOne->takeDamage( 12 );
 
-$bike = new Vehicle();
-$bike->wheels = 2;
-echo $bike->getWheels();
-// prints 2
+$playerTwo = new Player();
+$playerTwo->takeDamage( 55 );
+
+
+echo $playerOne->getHitPoints();
+// 88
+
+echo $playerTwo->getHitPoints();
+// 45
 ```
 
 
