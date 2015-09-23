@@ -1,5 +1,5 @@
 
-## Extra: Alternate Syntax For Control Structures
+## Alternate Syntax For Control Structures
 
 Instead of braces `{ }`, control structures can also be written as a colon `:` and an `endstatementtype;`.
 
@@ -52,7 +52,7 @@ switch( $something ) :
 endswitch;
 ```
 
-## Extra: Structures Without Braces
+## Structures Without Braces
 
 Simple control structures can also be written without braces. But only one line of code beneath the keyword will be considered part of the statement.
 
