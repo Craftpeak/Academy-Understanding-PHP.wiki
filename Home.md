@@ -17,6 +17,6 @@
 
 ### Resources
 
-* [PHPfiddle](http://phpfiddle.org/)
+* [PHP Fiddle](http://phpfiddle.org/)
 * [PHP.net](http://php.net/manual/en/)
 * [PHP-Fig](http://www.php-fig.org/)
