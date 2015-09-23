@@ -71,7 +71,7 @@ echo $favorite_games[ $key ];
 // Sentinels
 ```
 
-## Adding, Removing and Modifying an Array
+## Adding, Removing and Modifying Items in an Array
 
 Often you'll find yourself wanting to modify an item in an array.  That is simply done by accessing the item you want to modify with its key, then assigning a new value.
 

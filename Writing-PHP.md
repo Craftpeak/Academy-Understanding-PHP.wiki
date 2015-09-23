@@ -18,6 +18,7 @@ The key to writing clean code is to pick (or make) a style and stick with it. If
 
 **Best practice**: Use the appropriate style for the project. When writing WordPress themes, you follow the WordPress style guide, and the same applies to other frameworks or projects. 
 
+
 ## Open and Close PHP tags
 
 Since we're going to mix our PHP code in with other languages, we need a way to tell the server to process a group of text as PHP. 
@@ -138,3 +139,16 @@ There are a few different ways people name their variables and functions. Often 
 
 * **Underscore between words** - `$my_first_name`, `get_first_name()`
 * **Camel Case** - `$myFirstName`, `getFirstName()`
+
+## PHP Framework Interoperability Group (Fig)
+
+http://www.php-fig.org/
+
+The PHP Fig determines PHP Standard Recommendations (PSRs for short) for coding styles and other common functionality in PHP.
+
+For example, they have Basic Coding Standards and a Coding Style Guide:
+
+* [PHP-Fig: Basic Coding Standards](http://www.php-fig.org/psr/psr-1/)
+* [PHP-Fig: Coding Style Guide](http://www.php-fig.org/psr/psr-2/)
+
+> When you get into object oriented programming, the other PSRs will become more valuable to you. 

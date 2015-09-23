@@ -2,29 +2,24 @@
 
 A function is a set of statements that can be executed as often as needed. This is useful when you have to repeat the same operations over and over again.  Executing a function is also known as "calling" a function and "running" a function. 
 
-```php
-// calling the function say_hello
-say_hello();
+**A function's code is not executed where it is written in the code, but rather where the function is called within the code.**
 
-// creating a new function named say_hello
-function say_hello(){
-    echo "Hello person, how are you today?";
+General syntax:
+
+```
+function identifier( arguments ) {
+    function body
 }
 ```
 
-**Note: A function's code is not executed where it is written in the code, but rather where the function is called within the code.**
+* `function` - Keyword required for defining a function
+* `identifier` - The name of the function
+* `arguments` - Values passed into the function
+* `function body` - The statements and expressions this function executes
+  
+### Function Name / Identifier
 
-Q: What does this imply? 
-
-> How can PHP know that a function exists if it is executed before it is defined?
-
-A: PHP parses the file at least twice.
-
-> The first time the server parses your PHP files, it is looking for variables, functions, and classes and preparing them. The second time the server parses your PHP it is executing the global scope .
-
-## Types Of Functions
-
-The significantly most common type of function is a named function.  A named function has an identifier that consists of an unbroken string of letters, numbers, and underscores. Their names are case sensitive, and can not start with a number.
+The significantly most common way to define a function is a **named function**.  A **named function** has an identifier that consists of an unbroken string of letters, numbers, and underscores. Their names are case sensitive, and can not start with a number.
 
 Invalid function names:
 
@@ -39,105 +34,228 @@ Valid function names:
 * `function S0m3_Funct10nNam3(){}` - please don't name your functions like this
 
 
-### Named Functions
+### Function Types
 
-This function is named "say_hello", accepts no parameters and returns no value.
+Broadly speaking, there are two types of functions; those that return a value to the caller, and those that don't.
+
+#### void
+
+Functions that do not return a value. These functions tend to change something about the application from within.
 
 ```php
 function say_hello(){
-    echo "Hello";
+  echo "Hello World";
 }
 
 say_hello();
-// Hello
+// Hello World
 ```
 
-This function is named "do_some_math", accepts 2 parameters and returns their sum.
+#### [return](http://php.net/manual/en/function.return.php)
+
+Using the `return` keyword, a function can send a value back to the place in the application where it was called.
+This is generally the most preferred way of writing functions.
 
 ```php
-function do_some_math( $a, $b ){
-    $sum = $a + $b;
-    
-    return $sum;
+function get_hello_text(){
+  return "Hello World";
 }
 
-// run our function on these arbitrary parameters
-$value = do_some_math( 5, 12 );
+echo get_hello_text();
+// Hello World
+```
 
-echo $value;
+> Note: It is much easier to debug functions with return values, than those that change the system from within.
+
+### [Function Arguments](http://php.net/manual/en/functions.arguments.php)
+
+Functions can be written to take any number of arguments in the form of variables.
+
+Arguments (sometimes called parameters) are a variable that represents a value within the scope of the function.
+
+```php
+function say_hello_to( $name ){
+  echo "Hello " . $name;
+}
+
+say_hello_to( "Jonathan" );
+// Hello Jonathan
+
+$name = "Kimberly";
+say_hello_to( $name );
+// Hello Kimberly
+```
+
+A two argument function that returns the results.
+
+```php
+function add_numbers( $x, $y ){
+  return $x + $y;
+}
+
+$result = add_numbers( 2, 15 );
+echo $result;
 // 17
 ```
 
-This function is name "is_word_in_string", accepts 2 parameters, one of which provides a default value, and returns a boolean value.
+Often function arguments are required. If you execute a function that has a parameter and don't provide a value, a PHP Warning will trigger.
 
 ```php
-function is_word_in_string( $word, $string = 'a simple sentence' ){
-    return (bool) stripos( $string, $word );
+function add_numbers( $x, $y ){}
+
+add_numbers( 5 );
+```
+
+The above code will generate an error similar to this:
+ 
+`Missing argument 2 for add_numbers() ..`.
+
+
+### Default Argument Values
+
+An Argument can have a default value, making it optional. 
+
+```php
+function say_hello( $to = 'World!' ){
+    echo "Hello $to";
 }
 
-// test if the word is in the default sentence parameter value
-if ( is_word_in_string( 'simple' ) ) {
-    echo "the default sentence contains the word 'simple'";
+say_hello();
+// Hello World!
+
+say_hello( "Jonathan" );
+// Hello Jonathan
+```
+
+Default values can be really useful when dealing with a function that gets executed a lot with slight variations.
+
+**Note:** Not every function argument should have a default value. When writing a function, consider which arguments are required and which are optional. But, don't worry about it too much; after using a function many times, the optional arguments will probably become apparent.
+
+### Arguments By Reference
+
+An argument passed by reference is not limited to the current scope of the function. So far we have not written any functions that pass an argument by reference.
+
+The following function **does not** pass the argument `$array` by reference, so it cannot modify the value of the `$my_custom_array` variable;
+ 
+```php
+function modify_this_array( $array ){
+    $array[] = 'Second Value';
 }
 
-// test if the word is not in a new provided sentence
-if ( ! is_word_in_string ( 'simple', 'some other sentence' ) ){
-    echo "the provided sentence does not contain the word 'simple'";
+$my_custom_array = array( 'First Value' );
+modify_this_array( $my_custom_array );
+
+print_r( $my_custom_array );
+// Array ( 0 => First Value )
+```
+
+To pass an argument by reference, we use the ampersand symbol (`&`) at the beginning of the argument, like so: `&$something`.
+
+```php
+function modify_this_array( &$array ){
+    $array[] = 'Second Value';
+}
+
+$my_custom_array = array( 'First Value' );
+modify_this_array( $my_custom_array );
+
+print_r( $my_custom_array );
+```
+
+Now original `$my_custom_array` variable has been modified.
+
+```
+Array ( 
+    0 => First Value 
+    1 => Second Value
+)
+```
+
+Arguments passed by reference are generally found in void functions, as they follow the convention of "modifying the system from within".
+
+
+#### Side-note: PHP Parsing 
+
+Remember: **A function's code is not executed where it is written in the code, but rather where the function is called within the code.**
+
+```php
+// calling the function say_hello
+say_hello();
+
+// creating a new function named say_hello
+function say_hello(){
+    echo "Hello person, how are you today?";
 }
 ```
 
-## Other Types of Functions
+**The above code works.**
 
-### Anonymous Functions
+Q: What does this imply? 
 
-Anonymous functions are simply functions that do not have a name. Since they don't have a name, anonymous functions can not be called after their definition. Therefore, anonymous functions must be executed by some other function.
+> How can PHP know that a function exists if it is executed before it is defined?
+
+A: PHP parses the file at least twice.
+
+> The first time the server parses your PHP files, it is looking for variables, functions, and classes and preparing them. The second time the server parses your PHP it is executing the global scope .
+
+
+## Everyday PHP functions
+
+These are functions you'll will see and use a lot.
+
+* `isset()` - Determine if a variable exists.
+* `empty()` - Determine if a variable's value is "falsey". 
+* `is_string()` - Determine if a value is a string.
+* `is_array()` - Determine if a value is an array. 
+* `is_numeric()` - Determine if a value is an integer or float. 
+* `explode()` - Create an array from a string using a delimiter.
 
 ```php
-function() {
-	echo "Hello\n";
+$my_var = 0;
+if ( isset( $my_var ) ){
+    echo "this happens because the variable exists.<br>";
+}
+
+if ( empty( $my_var ) ) {
+    echo "this happens because zero is falsey.<br>";
+}
+
+if ( is_numeric( $my_var ) ) {
+    echo "this happens because zero is numeric.<br>";
+}
+
+if ( is_string( $my_var ) ) {
+    echo "this will not happen because zero is not a string.<br>";
+}
+
+if ( is_array( $my_var ) ) {
+    echo "this will not happen because zero is not an array.<br>";
 }
 ```
 
-> Note: The above function will never be called. Poor thing.
+### include(), include_once(), require() and require_once()
 
-We can use a function like array_map to execute our anonymous function.
+The four following functions perform the same tasks, but with slightly different results.
 
-```php
-array_map( 
-    function(){
-        echo "Hello\n";
-    }, 
-    range( 1, 20 ) 
-);
-```
+* **[include()](http://php.net/manual/en/function.include.php)** - Execute another PHP file when called.
+* **[include_once()](http://php.net/manual/en/function.include-once.php)** - Execute another PHP file when called, but only if this file has never been called before.
+* **[require()](http://php.net/manual/en/function.require.php)** - Execute another PHP file when called. Stop the entire application if the file does not exist, and throw an error.
+* **[require_once()](http://php.net/manual/en/function.require-once.php)** - Execute another PHP file when called, and but only if this file has never been called before.
 
-### Lambda Functions
+The main difference in these functions is in how they are used by an application. Consider an application that gets content from a database, and displays it as a list on the page.
 
-A lambda function is a function that is assigned to a variable or used by another function.
+1. We need to make sure we always have the functions necessary to access the database connection. But, since defining the same function more than once will throw an error, we require it once: `require_once( 'my-database-functions.php' );`.
+1. When we get the data back from the database, we want to loop through all the rows retrieved and include a template for each one. We might do that like so: `include( 'my-data-list-item-template.php' );`
 
 ```php
-$say_hello = function( $i ){
-	echo "Hello number: $i\n";
-};
+require_once( 'my-database-functions.php' );
 
-// is callable by another function
-array_map( $say_hello, range( 1, 20 ) );
+$rows_of_data = do_something_to_get_data_from_database();
 
-// can be called directly
-$say_hello( 'One BILLION' );
+foreach ( $rows_of_data as $row ){
+  include( 'my-data-item-template.php' );
+}
 ```
 
-### Closures
+This example is a bit contrived, but should help illustrate why you may choose to use `require` vs `include`, and whether or not you should only do it `_once`.
 
-A Lambda function that is aware of variables outside of the scope that it creates.
-
-```php
-$name = 'Jonathan';
-
-// create a lambda function and pull the variable $name into its scope
-$say_hello = function( $i ) use ( $name ) {
-	echo "Hello $name - number: $i\n";
-};
-
-array_map( $say_hello, range( 1, 20 ) );
-```
