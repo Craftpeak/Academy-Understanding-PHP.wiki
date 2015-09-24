@@ -55,14 +55,14 @@ while ( $counter < 5 ){
 Execute the contained expression for every item in an array.
 
 ```php
-$my_array = array( 'one', 'two', 'three' );
+$things = array( 'one', 'two', 'three' );
 
-foreach( $my_array as $item ){
-  echo "item " . $item . "<br />";
+foreach( $things as $item ){
+  echo "thing " . $item . "<br />";
 }
-// item one
-// item two
-// item three 
+// thing one
+// thing two
+// thing three
 ```
 
 ### [switch](http://php.net/manual/en/control-structures.switch.php)
@@ -70,21 +70,30 @@ foreach( $my_array as $item ){
 Execute an expression based on the value of a single variable.
 
 ```php
-$variable = "some value";
+$fan_speed = "medium";
 
 switch( $variable ){
-    case "wrong value":
+    case "high":
         // this code will not execute
+        echo "The fan is on high";
     break;
 
-    case "some value":
+    case "medium":
         // this code will execute
-        echo "Hello Switch";
+        echo "The fan is on medium";
     break;
-    
+
+    case "low":
+        // this code will not execute
+        echo "The fan is on low";
+    break;
+
     default:
         // (optional)
         // default executes if no other case matches
+
+        // this code will not execute
+        echo "The fan is off";
     break;
 }
 ```
@@ -158,14 +167,14 @@ if ( ! $something_is_true ){
 
 #### It can get complicated
 
-At some point you'll see code that contains a lot of conditions in a single expression. 
+At some point you'll see code that contains a lot of conditions in a single expression.
 
 ```php
 if ( ( ! $something_is_true  && $another_thing_is_true ) || ( ! $another_thing_is_true ) ) {
-    // this code happens when 
-    // - something is NOT true and another thing is true  
-    // OR 
-    // - another thing is not true 
+    // this code happens when
+    // - something is NOT true and another thing is true
+    // OR
+    // - another thing is not true
 }
 ```
 
