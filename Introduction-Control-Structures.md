@@ -120,6 +120,29 @@ if ( $my_variable != 10 ){
 }
 ```
 
+### === (is equal to AND is equal to type - identical)
+
+Test whether some value is equal to another, and is of the same type.
+
+```php
+$my_variable = 10; // $my_variable is a integer
+
+// This will execute
+if ( $my_variable === 10 ){
+  echo "The variable named my_variable is equal to 10";
+}
+
+// This will not execute, because "10" is a string
+if ( $my_variable === "10" ){
+  echo "The variable named my_variable is equal to 10";
+}
+
+// This will execute, because "==" doesn't care if $my_variable is a string or a number
+if ( $my_variable == "10" ){
+  echo "The variable named my_variable is equal to 10";
+}
+```
+
 ### Standard Mathematical Comparison Operators
 
 * **>** (is greater than)
