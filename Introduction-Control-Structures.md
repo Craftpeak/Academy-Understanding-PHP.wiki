@@ -72,7 +72,7 @@ Execute an expression based on the value of a single variable.
 ```php
 $fan_speed = "medium";
 
-switch( $variable ){
+switch( $fan_speed ){
     case "high":
         // this code will not execute
         echo "The fan is on high";
