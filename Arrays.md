@@ -250,7 +250,7 @@ $favorite_games = array(
 	'board game' => array(
 		'name' => 'Sentinels',
 		'release_date' => '2011',
-		'description' => 'Co-op superheros.',
+		'description' => 'Co-op superheroes.',
 	),
 );
 ```
