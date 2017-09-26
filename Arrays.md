@@ -255,7 +255,7 @@ $favorite_games = array(
 );
 ```
 
-This example should give some good insight as to why you might want to use a multidimensional array. We can now store significantly more, and better, data.
+This example should give you a  good insight into why you might want to use a multidimensional array. We can now store significantly more, and better, data.
 
 ### Accessing Multidimensional Values
 
