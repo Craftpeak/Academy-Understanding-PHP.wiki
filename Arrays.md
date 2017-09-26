@@ -231,7 +231,7 @@ for( $i = 0; $i < $total_animals; $i++ ) {
 
 ## Multidimensional Arrays
 
-Remember when I said that arrays are made of other data? Well that "other" data cane be arrays themselves.
+Remember when I said that arrays are made of other data? Well, that "other" data can be arrays themselves.
 
 When an array contains other arrays, it is called a multidimensional array.
 
