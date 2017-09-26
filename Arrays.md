@@ -10,7 +10,7 @@ $favorite_games = array(
 );
 ```
 
-As with all good list, each item in the list has an index, or a "key", that uniquely identifies the item.
+As with all good lists, each item in the list has an index, or a "key", that uniquely identifies the item.
 
 When creating or modifying an array, you can specify the index for any given item. 
 
